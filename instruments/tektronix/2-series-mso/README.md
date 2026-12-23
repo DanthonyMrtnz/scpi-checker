@@ -17,7 +17,7 @@ commands: 66
 ## Notes
 
 - Not yet sent to a 2 Series scope.
-- Some commands need something not every instrument has: the built-in generator (`AFG`). They are marked in the tables, and the script leaves out the ones yours does not have.
+- Some commands need an option: the built-in generator (`AFG`). They are marked in the tables.
 - Pages are from the 4/5/6 Series manual, not the 2 Series' own. Not yet confirmed on a 2 Series scope.
 
 ## Commands

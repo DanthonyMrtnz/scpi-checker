@@ -23,12 +23,12 @@ commands: 93
 | MSO54 | 2.12.8.3595 | 2026-12-02 | LAN |
 | MSO68B | 2.30.14 | 2026-12-16 | LAN |
 
-The other models listed above have not been tried. In theory the same commands work on them, but there can be differences: see [Models that have not been tried](../../../README.md#models-that-have-not-been-tried).
+The other models listed above should work too, but have not been tried. [What can differ](../../../README.md#models-that-have-not-been-tried)
 
 ## Notes
 
 - The generator and voltmeter commands were accepted on the MSO54. An MSO44 without those options refused them on 2026-12-23.
-- Some commands need something not every instrument has: the digital voltmeter (`DVM`), the built-in generator (`AFG`). They are marked in the tables, and the script leaves out the ones yours does not have.
+- Some commands need an option: the digital voltmeter (`DVM`), the built-in generator (`AFG`). They are marked in the tables.
 - The MSO68B and MSO58LP have a newer manual (077-1898), whose page numbers differ.
 
 ## Commands

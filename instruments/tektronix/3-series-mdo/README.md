@@ -22,12 +22,12 @@ commands: 119
 | MDO34 | 1.19.13 | 2026-10-26 | USB |
 | MDO34 | 1.21.1 | 2026-12-18 | LAN |
 
-The other models listed above have not been tried. In theory the same commands work on them, but there can be differences: see [Models that have not been tried](../../../README.md#models-that-have-not-been-tried).
+The other models listed above should work too, but have not been tried. [What can differ](../../../README.md#models-that-have-not-been-tried)
 
 ## Notes
 
 - The built-in generator, voltmeter and digital channel commands were accepted on firmware 1.12.15 only. The other two scopes do not have those options.
-- Some commands need something not every instrument has: the digital voltmeter (`DVM`), the built-in generator (`AFG`), digital channels (`MSO`). They are marked in the tables, and the script leaves out the ones yours does not have.
+- Some commands need an option: the digital voltmeter (`DVM`), the built-in generator (`AFG`), digital channels (`MSO`). They are marked in the tables.
 
 ## Commands
 

@@ -20,7 +20,7 @@ commands: 40
 |---|---|---|---|
 | TDS2024B | 22.01 | 2026-04-08 | not recorded |
 
-The other models listed above have not been tried. In theory the same commands work on them, but there can be differences: see [Models that have not been tried](../../../README.md#models-that-have-not-been-tried).
+The other models listed above should work too, but have not been tried. [What can differ](../../../README.md#models-that-have-not-been-tried)
 
 ## Notes
 

@@ -21,12 +21,12 @@ commands: 75
 | TDS3054B | 3.35 | 2026-10-27 | LAN |
 | TDS3034B | 3.41 | 2026-11-20 | LAN |
 
-The other models listed above have not been tried. In theory the same commands work on them, but there can be differences: see [Models that have not been tried](../../../README.md#models-that-have-not-been-tried).
+The other models listed above should work too, but have not been tried. [What can differ](../../../README.md#models-that-have-not-been-tried)
 
 ## Notes
 
 - The measurement statistics commands need the TDS3AAM module and were confirmed on the TDS3054B only.
-- Some commands need something not every instrument has: the advanced analysis module (`TDS3AAM`). They are marked in the tables, and the script leaves out the ones yours does not have.
+- Some commands need an option: the advanced analysis module (`TDS3AAM`). They are marked in the tables.
 
 ## Commands
 

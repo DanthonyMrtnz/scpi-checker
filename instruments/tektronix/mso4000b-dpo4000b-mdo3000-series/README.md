@@ -21,11 +21,11 @@ commands: 119
 | MSO4104B | 3.22 | 2026-04-27 | not recorded |
 | MDO3104 | 1.30 | 2026-12-04 | LAN |
 
-The other models listed above have not been tried. In theory the same commands work on them, but there can be differences: see [Models that have not been tried](../../../README.md#models-that-have-not-been-tried).
+The other models listed above should work too, but have not been tried. [What can differ](../../../README.md#models-that-have-not-been-tried)
 
 ## Notes
 
-- Some commands need something not every instrument has: the digital voltmeter (`DVM`), the spectrum analyzer on MDO models (`SA`), the built-in generator (`AFG`), digital channels (`MSO`). They are marked in the tables, and the script leaves out the ones yours does not have.
+- Some commands need an option: the digital voltmeter (`DVM`), the spectrum analyzer on MDO models (`SA`), the built-in generator (`AFG`), digital channels (`MSO`). They are marked in the tables.
 
 ## Commands
 

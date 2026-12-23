@@ -20,12 +20,12 @@ commands: 158
 |---|---|---|---|
 | DSO-X 3024A | 02.50.2019022736 | 2026-11-05 | USB |
 
-The other models listed above have not been tried. In theory the same commands work on them, but there can be differences: see [Models that have not been tried](../../../README.md#models-that-have-not-been-tried).
+The other models listed above should work too, but have not been tried. [What can differ](../../../README.md#models-that-have-not-been-tried)
 
 ## Notes
 
 - The built-in waveform generator commands were refused because that scope does not have the option. Some other rows were not sent.
-- Some commands need something not every instrument has: the digital voltmeter (`DVM`), the built-in generator (`WAVEGEN`). They are marked in the tables, and the script leaves out the ones yours does not have.
+- Some commands need an option: the digital voltmeter (`DVM`), the built-in generator (`WAVEGEN`). They are marked in the tables.
 
 ## Commands
 
