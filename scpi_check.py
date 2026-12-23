@@ -22,7 +22,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 import re
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -39,6 +41,97 @@ NOT_THERE = re.compile(r"command error|-241|hardware missing", re.I)
 # The name a maker answers *IDN? with, where it is not the maker's own: a 53132A says HEWLETT-PACKARD.
 HP = ("HEWLETT", "AGILENT", "KEYSIGHT")
 ANSWERS_AS = {"Agilent": HP, "Keysight": HP}
+MEANING = {"OK": "taken, no error", "REFUSED": "the instrument reported an error", "NO ANSWER": "nothing came back in time",
+           "CHANGED": "sending its own value back changed it", "NO OPTION": "needs an option it does not have",
+           "NOT SENT": "never sent by the script"}
+COLOR = {"OK": "32", "REFUSED": "31", "NO ANSWER": "31", "CHANGED": "33", "NO OPTION": "36", "NOT SENT": "90"}
+BOLD, TITLE = "1", "1;36"
+
+
+def paint(text: str, code: str) -> str:
+    """Color, only on a real terminal: a file or a pipe gets plain text."""
+    return f"\x1b[{code}m{text}\x1b[0m" if code and sys.stdout.isatty() and "NO_COLOR" not in os.environ else text
+
+
+def draw(line: str) -> None:
+    """Print a line of a table, with + - | where the terminal has no box characters."""
+    try:
+        "─│┼".encode(sys.stdout.encoding or "ascii")
+    except UnicodeEncodeError:
+        line = line.translate(str.maketrans("┌┐└┘├┤┬┴┼─│", "+++++++++-|"))
+    print(line)
+
+
+def wrap(text: str, size: int) -> list[str]:
+    """Lines of at most `size`, broken at spaces and after the : , ; in a command."""
+    lines = []
+    for part in text.split("\n"):
+        line = ""
+        for bit in re.findall(r" +|[^ :,;]*[:,;]+|[^ :,;]+", part):
+            if line and len(line) + len(bit.rstrip()) > size:
+                lines.append(line.rstrip())
+                line, bit = "", bit.lstrip()
+            while len(bit) > size:
+                lines.append(bit[:size])
+                bit = bit[size:]
+            line += bit
+        lines.append(line.rstrip())
+    return [x.replace("\u00a0", " ") for x in lines]
+
+
+class Table:
+    """A table drawn one row at a time, so results show as they come in. It fits
+    the terminal: the last column takes what is left, at least `last`, and long
+    text wraps in its cell."""
+
+    def __init__(self, *wanted: int, last: int = 20):
+        total = max(50, min(shutil.get_terminal_size((100, 24)).columns - 1, 130))
+        widths, room = list(wanted), total - 3 * (len(wanted) + 1) - 1
+        while sum(widths) > room - last:
+            widths[widths.index(max(widths))] -= 1
+        self.widths = widths + [room - sum(widths)]
+        self.above = None
+
+    def _rule(self, below: str | None) -> None:
+        up, down = self.above == "row", below == "row"
+        joint = "┼" if up and down else "┴" if up else "┬" if down else "─"
+        left, right = "┌┐" if self.above is None else "└┘" if below is None else "├┤"
+        draw(left + joint.join("─" * (w + 2) for w in self.widths) + right)
+        self.above = below
+
+    def band(self, text: str, code: str = TITLE) -> None:
+        """One cell across the whole table: a title, or the name of a group."""
+        self._rule("band")
+        size = sum(self.widths) + 3 * (len(self.widths) - 1)
+        for line in wrap(text, size):
+            draw(f"│ {paint(line.ljust(size), code)} │")
+
+    def row(self, *cells: str, codes: tuple = (), rule: bool = False) -> None:
+        if self.above != "row" or rule:
+            self._rule("row")
+        columns = [wrap(c, w) for c, w in zip(cells, self.widths)]
+        codes = tuple(codes) + ("",) * len(cells)
+        for n in range(max(map(len, columns))):
+            draw("│ " + " │ ".join(paint((c[n] if n < len(c) else "").ljust(w), code)
+                                   for c, w, code in zip(columns, self.widths, codes)) + " │")
+
+    def head(self, *cells: str) -> None:
+        self.row(*cells, codes=(BOLD,) * len(cells))
+
+    def close(self) -> None:
+        if self.above:
+            self._rule(None)
+            self.above = None
+
+
+def facts(title: str, pairs: list[tuple[str, str]]) -> None:
+    """A titled box of name and value rows; a row with no value is left out."""
+    table = Table(max(len(name) for name, _ in pairs))
+    table.band(title)
+    for name, value in pairs:
+        if value:
+            table.row(name, value, codes=(BOLD,))
+    table.close()
 
 
 def plain(text: str) -> str:
@@ -82,11 +175,35 @@ def load(inst: dict) -> list[dict]:
         return list(csv.DictReader(fh))
 
 
-def describe(row: dict, inst: dict) -> str:
-    text = "   ".join(x for x in (row["command"], row["query"]) if x)
-    where = f"{inst['manual_number']}, p. {row['manual page']}" if row["manual page"] else row["note"]
-    needs = f"\n    needs {row['needs']}" if row.get("needs") else ""
-    return f"{text}\n    {row['what it does']}\n    {where}{needs}"
+def page_of(row: dict, inst: dict) -> str:
+    return f"{inst['manual_number']}, p. {row['manual page']}" if row["manual page"] else row["note"]
+
+
+def show_list() -> None:
+    table, maker = Table(24), None
+    table.head("Series", "Models")
+    for inst in instruments():
+        if inst["maker"] != maker:
+            maker = inst["maker"]
+            table.band(maker)
+        name = inst["name"].removeprefix(maker + " ")
+        models = ", ".join(m.replace(" ", "\u00a0") for m in inst["models"])     # keeps DSO-X 3024A on one line
+        table.row(f"{name}\n{inst['commands']} commands\n{inst['status']}", models, rule=True)
+    table.close()
+
+
+def show_commands(inst: dict, rows: list[dict]) -> None:
+    longest = max(len(x) for r in rows for x in (r["command"], r["query"]))
+    table, group = Table(longest, 7, last=24), None
+    table.band(f"{inst['name']}\nPages are from the {inst['manual']}, {inst['manual_number']}")
+    table.head("Command and query", "Page", "What it does")
+    for r in rows:
+        if r["group"] != group:
+            group = r["group"]
+            table.band(group)
+        text = r["what it does"] + (f"\nneeds {r['needs']}" if r.get("needs") else "") + (f"\n{r['note']}" if r["note"] else "")
+        table.row("\n".join(x for x in (r["command"], r["query"]) if x), r["manual page"] or "none", text, rule=True)
+    table.close()
 
 
 def fill(text: str) -> str:
@@ -216,7 +333,7 @@ def connect(name: str | None, resource: str | None):
             continue
         inst = identify(idn)
         model = (idn.split(",") + [""])[1]
-        line = f"    {' '.join(idn.split(',')[:2])}  at  {address}"
+        line = (" ".join(idn.split(",")[:2]), address)
         if inst and (not name or plain(name) in (plain(model), plain(inst["folder"].name))):
             found.append((dev, idn, inst, line))
         else:
@@ -227,13 +344,24 @@ def connect(name: str | None, resource: str | None):
     for dev, *_ in found:
         dev.close()
     if found:
-        sys.exit("\n".join(["More than one found. Pass the address of the one to check with --resource:"] + [f[3] for f in found]))
-    said = [f"No {name} found." if name else "No instrument from the list found."]
-    if others:
-        said += ["These answered:"] + others
-    if not resource:
-        said.append("If yours is connected but not found, pass its address with --resource. LAN instruments often need this.")
-    sys.exit("\n".join(said + ["'python scpi_check.py list' shows what is covered."]))
+        stop("More than one found. Pass the address of the one to check with --resource:", [f[3] for f in found])
+    stop((f"No {name} found." if name else "No instrument from the list found.") + (" These answered:" if others else ""), others,
+         "" if resource else "If yours is connected but not found, pass its address with --resource. LAN instruments often need this.",
+         "'python scpi_check.py list' shows what is covered.")
+
+
+def stop(why: str, answered: list[tuple[str, str]], *advice: str) -> None:
+    """Say why nothing was checked, with the instruments that answered, and exit."""
+    print(why)
+    if answered:
+        table = Table(max(len(model) for model, _ in answered + [("Instrument", "")]))
+        table.head("Instrument", "Address")
+        for n, pair in enumerate(answered):
+            table.row(*pair, rule=n == 0)
+        table.close()
+    for line in filter(None, advice):
+        print(line)
+    sys.exit(1)
 
 
 def check(args) -> int:
@@ -243,25 +371,33 @@ def check(args) -> int:
     rows = load(inst)
     maker, model, serial = (idn.split(",") + ["", ""])[:3]
     error_query = "ALLEv?" if inst["maker"] == "Tektronix" and "AFG" not in inst["family"] else "SYSTem:ERRor?"
-    print(f"{maker} {model}, firmware {firmware(idn)}\n{inst['manual']} ({inst['manual_number']})")
-    print(f"Table status: {inst['status']}. Tried on: {inst['verified_on']}. Firmware: {inst['firmware']}.")
-    if plain(model) not in map(plain, inst["verified_on"].split(",")):
-        print(f"Not tried on the {model.strip()} yet. The same commands should work, but there can be differences.")
-    options = idn.split(",", 3)[-1]         # the TDS3000B lists its modules here
+    tried = plain(model) in map(plain, inst["verified_on"].split(","))
+    options, listed = idn.split(",", 3)[-1], ""         # the TDS3000B lists its modules in *IDN?
     if any(r["query"] == "*OPT?" and r["auto check"] == "yes" for r in rows):
         result, reply = ask(dev, "*OPT?", error_query)
         if result == "OK":
-            options += " " + reply
-            print(f"Options it lists: {hide_serial('*OPT?', reply, serial)}")
+            options, listed = f"{options} {reply}", hide_serial("*OPT?", reply, serial)
+    facts(f"{maker} {model}, firmware {firmware(idn)}", [
+        ("Manual", f"{inst['manual']} ({inst['manual_number']})"),
+        ("Table status", inst["status"]),
+        ("Tried on", inst["verified_on"]),
+        ("Firmware", inst["firmware"]),
+        ("Options", listed),
+        ("Note", "" if tried else f"Not tried on the {model.strip()} yet. The same commands should work, but there can be differences.")])
+    table, group = Table(9, max(len(fill(r["query"])) for r in rows)), None
+    if not args.step:
+        table.head("Result", "Sent", "Answer")
     done, missing = [], set()
     try:
         for n, row in enumerate(rows, 1):
             needs = row.get("needs", "")
             skip = needs in missing and row["auto check"] == "yes"
             if args.step:
-                print(f"\n[{n}/{len(rows)}] {describe(row, inst)}")
+                print()
+                facts(f"{n} of {len(rows)}: {row['group']}", [("Command", row["command"]), ("Query", row["query"]), ("What it does", row["what it does"]),
+                                                       ("Manual", page_of(row, inst)), ("Needs", row.get("needs", ""))])
                 if row["auto check"] == "yes" and not skip:
-                    answer = input("    Enter = send, s = skip, q = quit: ").strip().lower()
+                    answer = input("  Enter = send, s = skip, q = quit: ").strip().lower()
                     if answer == "q":
                         break
                     if answer == "s":
@@ -276,18 +412,31 @@ def check(args) -> int:
                 # An option can be there without being listed, so the list alone never rules one out.
                 if result == "REFUSED" and needs and NOT_THERE.search(reply) and not re.search(rf"\b{needs}\b", options):
                     missing.add(needs)
-                    result, reply = "NO OPTION", f"{needs} is not listed and this was refused, so its other commands are not sent. {reply}"
+                    result, reply = "NO OPTION", f"{needs} not found, its other commands are skipped. {reply}"
             if result == "OK":
                 reply = hide_serial(sent, reply, serial)
             done.append({"result": result, "sent": sent, "reply": reply, **row})
-            if args.step or sent:
-                print(f"{'    ' if args.step else ''}{result:9s} {sent or row['command'] or row['query']}  ->  {reply[:100]}")
+            answer = reply.split(". ")[0] if result == "NO OPTION" else reply if len(reply) <= 100 else reply[:99] + "…"
+            if args.step:
+                print(f"  {paint(result, COLOR[result])}  {sent}  {answer}")
+            elif sent:
+                if row["group"] != group:
+                    group = row["group"]
+                    table.band(group)
+                table.row(result, sent, answer, codes=(COLOR[result],))
     except KeyboardInterrupt:
+        table.close()
         print("\nStopped.")
     finally:
         dev.close()
-    counts = {r: sum(d["result"] == r for d in done) for r in ("OK", "REFUSED", "NO ANSWER", "CHANGED", "NO OPTION", "NOT SENT")}
-    print("\n" + "   ".join(f"{k} {v}" for k, v in counts.items()))
+    table.close()
+    counts = {r: sum(d["result"] == r for d in done) for r in MEANING}
+    print()
+    table = Table(9, 5)
+    table.head("Result", "Count", "Meaning")
+    for n, (result, count) in enumerate(counts.items()):
+        table.row(result, str(count), MEANING[result], codes=(COLOR[result] if count else "",), rule=n == 0)
+    table.close()
     if args.out and done:
         with Path(args.out).open("w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(done[0]))
@@ -311,14 +460,19 @@ def main() -> int:
     c.add_argument("--writes", action="store_true", help="also send each setting's own value back")
     c.add_argument("--out", help="save the results to this CSV file")
     args = ap.parse_args()
+    sys.stdout.reconfigure(errors="replace")
+    if os.name == "nt":
+        os.system("")           # turns color on in the older Windows console
     if args.do == "list":
-        for inst in instruments():
-            print(f"{inst['name']}: {inst['commands']} commands, {inst['status']}\n    {', '.join(inst['models'])}")
+        show_list()
         return 0
     if args.do == "show":
         inst = find(args.model)
         rows = [r for r in load(inst) if all(w.lower() in " ".join(r.values()).lower() for w in args.words)]
-        print("\n\n".join(describe(r, inst) for r in rows) or "Nothing found.")
+        if rows:
+            show_commands(inst, rows)
+        else:
+            print("Nothing found.")
         return 0
     return check(args)
 
