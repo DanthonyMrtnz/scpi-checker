@@ -32,6 +32,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 FILL = {"{ch}": "1", "{m}": "1", "{d}": "0"}      # channel 1, measurement 1, digital line 0
 QUICK, FULL = 1000, 5000                          # ms to wait for a reply
+SCAN = 2000                                       # the same, while looking for the instrument: GPIB can stretch it several times
 COMMAND_ERROR, EXECUTION_ERROR, QUERY_ERROR = 0x20, 0x10, 0x04   # *ESR? bits, IEEE 488.2
 # Never written, not even with their own value: outputs, output levels, impedance and the reference clock.
 NO_WRITE = re.compile(r"OUTP|AUXO|AFG:|WGEN|SOUR\d*:|IMP|TERM|ROSC", re.I)
@@ -325,7 +326,7 @@ def connect(name: str | None, resource: str | None):
     for address in [resource] if resource else rm.list_resources():
         dev = None
         try:
-            dev = rm.open_resource(address, timeout=5000)
+            dev = rm.open_resource(address, timeout=FULL if resource else SCAN)
             dev.read_termination = dev.write_termination = "\n"
             idn = dev.query("*IDN?").strip()
         except Exception as e:
