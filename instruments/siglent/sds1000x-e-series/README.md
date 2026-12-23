@@ -20,6 +20,8 @@ commands: 54
 |---|---|---|---|
 | SDS1104X-E | 8.1.6.1.37R17 | 2026-11-16 | LAN |
 
+The other models listed above have not been tried. In theory the same commands work on them, but there can be differences: see [Models that have not been tried](../../../README.md#models-that-have-not-been-tried).
+
 ## Firmware differences
 
 Seen on one SDS1104X-E before and after its update.

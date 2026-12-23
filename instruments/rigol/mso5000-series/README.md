@@ -20,6 +20,8 @@ commands: 77
 |---|---|---|---|
 | MSO5354 | 00.01.03.03.00 | 2026-11-19 | LAN |
 
+The other models listed above have not been tried. In theory the same commands work on them, but there can be differences: see [Models that have not been tried](../../../README.md#models-that-have-not-been-tried).
+
 ## Firmware differences
 
 Seen on one MSO5354 before and after its update. The update also changed its network address.

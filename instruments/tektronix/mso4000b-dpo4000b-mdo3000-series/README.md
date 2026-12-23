@@ -21,6 +21,8 @@ commands: 119
 | MSO4104B | 3.22 | 2026-04-27 | not recorded |
 | MDO3104 | 1.30 | 2026-12-04 | LAN |
 
+The other models listed above have not been tried. In theory the same commands work on them, but there can be differences: see [Models that have not been tried](../../../README.md#models-that-have-not-been-tried).
+
 ## Commands
 
 Pages are from the MDO4000/B/C, MSO/DPO4000B and MDO3000 Programmer Manual, 077-0510-09. The same list as a spreadsheet: [commands.csv](commands.csv).

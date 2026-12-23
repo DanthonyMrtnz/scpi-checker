@@ -30,6 +30,17 @@ Click a series to see its commands.
 
 Verified means the instrument accepted the command. It does not mean a reading was checked for accuracy. These are commonly used commands, not every command in each manual.
 
+### Models that have not been tried
+
+Commands are written for a whole series, not for one model. In theory, what worked on one model works on the others in its series, but it has only been confirmed on the models under *Verified on*. Be aware of what can differ:
+
+- **Options.** Commands for a built-in generator, voltmeter or digital channels are refused when the option is not installed.
+- **Channels.** A two-channel model has no channel 3 or 4.
+- **Ranges.** A value one model takes can be out of range on another with a different bandwidth or sample rate.
+- **Firmware.** The same model can accept a command on one version and refuse it on another.
+
+Run `check` on yours before you rely on a command.
+
 ## How it is organized
 
 ```

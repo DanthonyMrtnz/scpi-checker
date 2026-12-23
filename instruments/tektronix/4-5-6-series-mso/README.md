@@ -23,6 +23,8 @@ commands: 93
 | MSO54 | 2.12.8.3595 | 2026-12-02 | LAN |
 | MSO68B | 2.30.14 | 2026-12-16 | LAN |
 
+The other models listed above have not been tried. In theory the same commands work on them, but there can be differences: see [Models that have not been tried](../../../README.md#models-that-have-not-been-tried).
+
 ## Notes
 
 - The MSO68B and MSO58LP have a newer manual (077-1898), whose page numbers differ.

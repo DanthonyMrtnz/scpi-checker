@@ -20,6 +20,8 @@ commands: 36
 |---|---|---|---|
 | AFG3102 | 3.2.3 | 2026-11-23 | LAN |
 
+The other models listed above have not been tried. In theory the same commands work on them, but there can be differences: see [Models that have not been tried](../../../README.md#models-that-have-not-been-tried).
+
 ## Commands
 
 Pages are from the AFG3000 Series Programmer Manual, 077-0743-02. The same list as a spreadsheet: [commands.csv](commands.csv).

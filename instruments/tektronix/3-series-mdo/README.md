@@ -22,6 +22,8 @@ commands: 119
 | MDO34 | 1.19.13 | 2026-10-26 | USB |
 | MDO34 | 1.21.1 | 2026-12-18 | LAN |
 
+The other models listed above have not been tried. In theory the same commands work on them, but there can be differences: see [Models that have not been tried](../../../README.md#models-that-have-not-been-tried).
+
 ## Notes
 
 - The built-in generator, voltmeter and digital channel commands were accepted on firmware 1.12.15 only. The other two scopes do not have those options.

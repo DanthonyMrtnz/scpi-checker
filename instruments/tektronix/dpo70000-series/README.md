@@ -20,6 +20,8 @@ commands: 75
 |---|---|---|---|
 | DPO70404 | 5.3.5 Build 22 | 2026-12-01 | LAN |
 
+The other models listed above have not been tried. In theory the same commands work on them, but there can be differences: see [Models that have not been tried](../../../README.md#models-that-have-not-been-tried).
+
 ## Commands
 
 Pages are from the MSO/DPO5000, DPO7000, DPO70000, DSA70000, MSO70000 Programmer Manual, 077-0010-26. The same list as a spreadsheet: [commands.csv](commands.csv).
