@@ -51,9 +51,11 @@ Looking commands up needs only Python 3.10 or newer:
 
 Checking an instrument also needs [PyVISA](https://pyvisa.readthedocs.io) (`pip install pyvisa`) and a VISA library such as NI-VISA:
 
-    python scpi_check.py check MSO44
-    python scpi_check.py check MSO44 --step
-    python scpi_check.py check MSO44 --writes --out results.csv
+    python scpi_check.py check
+    python scpi_check.py check --step
+    python scpi_check.py check --writes --out results.csv
+
+It works out which instrument you have from its `*IDN?` reply. If more than one is connected, name the model (`check MSO44`) or give the address (`check --resource GPIB0::3::INSTR`). LAN instruments often need the address.
 
 | Result | Meaning |
 |---|---|
@@ -67,7 +69,8 @@ A refusal does not always mean the command is wrong. The option may not be insta
 
 ### What it does to your instrument
 
-- `check` sends queries, and clears the error list (`*CLS`) before each one.
+- Without an address, `check` sends `*IDN?` to everything VISA lists, to find the one to check.
+- `check` then sends queries, and clears the error list (`*CLS`) before each one.
 - `--writes` reads each setting and sends the same value back. Outputs, output levels, impedance and the reference clock are never written.
 - It uses channel 1, measurement 1 and digital line 0.
 - Don't run it while the instrument is in use, or connected to something a setting could harm.
