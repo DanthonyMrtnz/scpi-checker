@@ -316,7 +316,10 @@ def hide_serial(query: str, text: str, serial: str) -> str:
 def connect(name: str | None, resource: str | None):
     """The instrument to check, its *IDN? reply and its series. Never picks
     between two: with more than one match it lists them and stops."""
-    import pyvisa
+    try:
+        import pyvisa
+    except ImportError:
+        sys.exit("Checking an instrument needs PyVISA. Install it with: pip install pyvisa")
     rm = pyvisa.ResourceManager()
     found, others = [], []
     for address in [resource] if resource else rm.list_resources():
