@@ -34,7 +34,7 @@ Verified means the instrument accepted the command. It does not mean a reading w
 
 Commands are written for a whole series, not for one model. In theory, what worked on one model works on the others in its series, but it has only been confirmed on the models under *Verified on*. Be aware of what can differ:
 
-- **Options.** Commands for a built-in generator, voltmeter or digital channels are refused when the option is not installed.
+- **Options.** Commands for a built-in generator, voltmeter or digital channels are refused when the option is not installed. `check` leaves them out.
 - **Channels.** A two-channel model has no channel 3 or 4.
 - **Ranges.** A value one model takes can be out of range on another with a different bandwidth or sample rate.
 - **Firmware.** The same model can accept a command on one version and refuse it on another.
@@ -74,15 +74,23 @@ It works out which instrument you have from its `*IDN?` reply. If more than one 
 | REFUSED | The instrument reported an error; its own words are shown |
 | NO ANSWER | Nothing came back in time |
 | CHANGED | Sending a setting's own value back changed it |
+| NO OPTION | The command needs an option this instrument does not have |
 | NOT SENT | Resets, self calibrations and similar are never sent |
 
-A refusal does not always mean the command is wrong. The option may not be installed, or the command may need another setting first.
+A refusal does not always mean the command is wrong. It may need another setting first.
+
+A value near `9.9E+37` means the instrument had no reading to give, for example a measurement with no signal. The command itself worked.
+
+### Options
+
+The script asks the instrument which options it has, and leaves out the commands for the ones it does not. `*OPT?` does not always list everything, so when an option is not listed, the script sends one of its queries. If that is refused, the rest are not sent and show as NO OPTION.
 
 ### What it does to your instrument
 
 - Without an address, `check` sends `*IDN?` to everything VISA lists, to find the one to check.
 - `check` then sends queries, and clears the error list (`*CLS`) before each one.
 - `--writes` reads each setting and sends the same value back. Outputs, output levels, impedance and the reference clock are never written.
+- Serial numbers are hidden in what it prints and saves.
 - It uses channel 1, measurement 1 and digital line 0.
 - Don't run it while the instrument is in use, or connected to something a setting could harm.
 
@@ -90,7 +98,7 @@ A refusal does not always mean the command is wrong. The option may not be insta
 
 - Capitals are the short form: `CH1:SCAle` can be sent as `CH1:SCA`.
 - `{ch}` is a channel number. Other names in braces are values you fill in.
-- `Page` is the page number printed in the manual. `commands.csv` also has the PDF page, and says which rows the script may send (`auto check`).
+- `Page` is the page number printed in the manual. `commands.csv` also has the PDF page, and says which rows the script may send (`auto check`) and which option a command needs (`needs`).
 
 ## Add an instrument or a correction
 

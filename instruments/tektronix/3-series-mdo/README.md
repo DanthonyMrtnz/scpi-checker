@@ -27,6 +27,7 @@ The other models listed above have not been tried. In theory the same commands w
 ## Notes
 
 - The built-in generator, voltmeter and digital channel commands were accepted on firmware 1.12.15 only. The other two scopes do not have those options.
+- Some commands need something not every instrument has: the digital voltmeter (`DVM`), the built-in generator (`AFG`), digital channels (`MSO`). They are marked in the tables, and the script leaves out the ones yours does not have.
 
 ## Commands
 
@@ -126,11 +127,11 @@ Pages are from the 3 Series MDO Programmer Manual, 077-1498-06. The same list as
 
 | Command | Query | What it does | Page |
 |---|---|---|---|
-| `DVM:AUTORange {state}` |  | digital voltmeter auto range (on / off) | 2-271 |
-|  | `DVM:MEASUrement:FREQuency?` | the digital voltmeter's frequency reading of its channel (hertz) | 2-272 |
-|  | `DVM:MEASUrement:VALue?` | the digital voltmeter's reading (the large number at the top of its readout) | 2-275 |
-| `DVM:MODe {mode}` | `DVM:MODe?` | digital voltmeter mode (DC, AC RMS, AC+DC RMS, frequency on some scopes, off = removed) | 2-275 |
-| `DVM:SOUrce CH{ch}` | `DVM:SOUrce?` | channel the digital voltmeter reads | 2-276 |
+| `DVM:AUTORange {state}` |  | digital voltmeter auto range (on / off) *(needs DVM)* | 2-271 |
+|  | `DVM:MEASUrement:FREQuency?` | the digital voltmeter's frequency reading of its channel (hertz) *(needs DVM)* | 2-272 |
+|  | `DVM:MEASUrement:VALue?` | the digital voltmeter's reading (the large number at the top of its readout) *(needs DVM)* | 2-275 |
+| `DVM:MODe {mode}` | `DVM:MODe?` | digital voltmeter mode (DC, AC RMS, AC+DC RMS, frequency on some scopes, off = removed) *(needs DVM)* | 2-275 |
+| `DVM:SOUrce CH{ch}` | `DVM:SOUrce?` | channel the digital voltmeter reads *(needs DVM)* | 2-276 |
 
 ### Spectrum analyzer
 
@@ -166,19 +167,19 @@ Pages are from the 3 Series MDO Programmer Manual, 077-1498-06. The same list as
 
 | Command | Query | What it does | Page |
 |---|---|---|---|
-| `AFG:AMPLitude {amp}` |  | the scope's built-in generator: amplitude (volts peak-to-peak, into the load set) | 2-104 |
-| `AFG:FREQuency {freq}` |  | the scope's built-in generator: frequency (hertz) | 2-111 |
-| `AFG:FUNCtion {func}` |  | the scope's built-in generator: waveform shape (sine, square, DC, …) | 2-112 |
-| `AFG:OFFSet {v}` |  | the scope's built-in generator: DC offset (volts) | 2-118 |
-| `AFG:OUTPut:LOAd:IMPEDance {load}` |  | the scope's built-in generator: the load its amplitude is set for (50 Ω / high impedance) | 2-119 |
-| `AFG:OUTPut:STATE {state}` |  | the scope's built-in generator: output (on / off) | 2-120 |
+| `AFG:AMPLitude {amp}` |  | the scope's built-in generator: amplitude (volts peak-to-peak, into the load set) *(needs AFG)* | 2-104 |
+| `AFG:FREQuency {freq}` |  | the scope's built-in generator: frequency (hertz) *(needs AFG)* | 2-111 |
+| `AFG:FUNCtion {func}` |  | the scope's built-in generator: waveform shape (sine, square, DC, …) *(needs AFG)* | 2-112 |
+| `AFG:OFFSet {v}` |  | the scope's built-in generator: DC offset (volts) *(needs AFG)* | 2-118 |
+| `AFG:OUTPut:LOAd:IMPEDance {load}` |  | the scope's built-in generator: the load its amplitude is set for (50 Ω / high impedance) *(needs AFG)* | 2-119 |
+| `AFG:OUTPut:STATE {state}` |  | the scope's built-in generator: output (on / off) *(needs AFG)* | 2-120 |
 
 ### Digital channels
 
 | Command | Query | What it does | Page |
 |---|---|---|---|
-| `D{d}:THReshold {v}` | `D{d}:THReshold?` | digital channel logic threshold (volts, or a TTL / ECL preset) | 2-278 |
-| `SELect:D{d} {state}` |  | digital channel shown on screen (on / off) | 2-681 |
+| `D{d}:THReshold {v}` | `D{d}:THReshold?` | digital channel logic threshold (volts, or a TTL / ECL preset) *(needs MSO)* | 2-278 |
+| `SELect:D{d} {state}` |  | digital channel shown on screen (on / off) *(needs MSO)* | 2-681 |
 
 ### System
 

@@ -26,6 +26,7 @@ The other models listed above have not been tried. In theory the same commands w
 ## Notes
 
 - The measurement statistics commands need the TDS3AAM module and were confirmed on the TDS3054B only.
+- Some commands need something not every instrument has: the advanced analysis module (`TDS3AAM`). They are marked in the tables, and the script leaves out the ones yours does not have.
 
 ## Commands
 
@@ -105,19 +106,19 @@ Pages are from the TDS3000, TDS3000B and TDS3000C Series Programmer Manual, 071-
 | `MEASUrement:IMMed:SOUrce1 CH{ch}` |  | channel the single quick measurement is taken on (the immediate one, off screen, or slot 1 where the scope has none) | 2-210 |
 | `MEASUrement:IMMed:TYPe {type}` |  | what the single quick measurement measures (the immediate one, off screen, or slot 1 where the scope has none) (mean, frequency, peak-to-peak, …) | 2-211 |
 |  | `MEASUrement:IMMed:VALue?` | the single quick measurement's value on the last acquisition (the immediate one, off screen, or slot 1 where the scope has none; no statistics) | 2-213 |
-|  | `MEASUrement:MEAS{m}:COUNt?` | acquisitions a measurement's statistics hold | 2-216 |
+|  | `MEASUrement:MEAS{m}:COUNt?` | acquisitions a measurement's statistics hold *(needs TDS3AAM)* | 2-216 |
 |  | `MEASUrement:MEAS{m}:DATa?` | a measurement slot's displayed value and its error qualifier (0 = good) | 2-217 |
-|  | `MEASUrement:MEAS{m}:MAXimum?` | a measurement's maximum over its statistics | 2-220 |
-|  | `MEASUrement:MEAS{m}:MEAN?` | a measurement's mean over its statistics | 2-220 |
-|  | `MEASUrement:MEAS{m}:MINImum?` | a measurement's minimum over its statistics | 2-221 |
+|  | `MEASUrement:MEAS{m}:MAXimum?` | a measurement's maximum over its statistics *(needs TDS3AAM)* | 2-220 |
+|  | `MEASUrement:MEAS{m}:MEAN?` | a measurement's mean over its statistics *(needs TDS3AAM)* | 2-220 |
+|  | `MEASUrement:MEAS{m}:MINImum?` | a measurement's minimum over its statistics *(needs TDS3AAM)* | 2-221 |
 | `MEASUrement:MEAS{m}:SOUrce1 CH{ch}` |  | channel a measurement slot is taken on | 2-221 |
 | `MEASUrement:MEAS{m}:STATE {state}` |  | measurement slot shown on screen (on / off) | 2-222 |
-|  | `MEASUrement:MEAS{m}:STDdev?` | a measurement's standard deviation over its statistics | 2-223 |
+|  | `MEASUrement:MEAS{m}:STDdev?` | a measurement's standard deviation over its statistics *(needs TDS3AAM)* | 2-223 |
 | `MEASUrement:MEAS{m}:TYPe {type}` |  | what a measurement slot measures (mean, frequency, peak-to-peak, …) | 2-223 |
 |  | `MEASUrement:MEAS{m}:VALue?` | a measurement slot's value on the last acquisition (not its statistics) | 2-226 |
-| `MEASUrement:STATIstics:MODE OFF;MODE MEANSTDdev` |  | reset the measurement statistics (count back to zero) | 2-232 |
-| `MEASUrement:STATIstics:MODE {mode}` | `MEASUrement:STATIstics:MODE?` | measurement statistics mode (which statistics the scope keeps or reports) | 2-232 |
-| `MEASUrement:STATIstics:WEIghting {n}` | `MEASUrement:STATIstics:WEIghting?` | acquisitions the measurement statistics weigh or hold (weighting / count limit) | 2-233 |
+| `MEASUrement:STATIstics:MODE OFF;MODE MEANSTDdev` |  | reset the measurement statistics (count back to zero) *(needs TDS3AAM)* | 2-232 |
+| `MEASUrement:STATIstics:MODE {mode}` | `MEASUrement:STATIstics:MODE?` | measurement statistics mode (which statistics the scope keeps or reports) *(needs TDS3AAM)* | 2-232 |
+| `MEASUrement:STATIstics:WEIghting {n}` | `MEASUrement:STATIstics:WEIghting?` | acquisitions the measurement statistics weigh or hold (weighting / count limit) *(needs TDS3AAM)* | 2-233 |
 
 ### Front panel
 

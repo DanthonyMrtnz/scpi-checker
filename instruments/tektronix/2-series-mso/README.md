@@ -17,6 +17,7 @@ commands: 66
 ## Notes
 
 - Not yet sent to a 2 Series scope.
+- Some commands need something not every instrument has: the built-in generator (`AFG`). They are marked in the tables, and the script leaves out the ones yours does not have.
 - Pages are from the 4/5/6 Series manual, not the 2 Series' own. Not yet confirmed on a 2 Series scope.
 
 ## Commands
@@ -106,12 +107,12 @@ Pages are from the 4/5/6 Series MSO Programmer Manual, 077-1305-25. The same lis
 
 | Command | Query | What it does | Page |
 |---|---|---|---|
-| `AFG:AMPLitude {amp}` |  | the scope's built-in generator: amplitude (volts peak-to-peak, into the load set) | 2-188 |
-| `AFG:FREQuency {freq}` |  | the scope's built-in generator: frequency (hertz) | 2-190 |
-| `AFG:FUNCtion {func}` |  | the scope's built-in generator: waveform shape (sine, square, DC, …) | 2-191 |
-| `AFG:OFFSet {v}` |  | the scope's built-in generator: DC offset (volts) | 2-194 |
-| `AFG:OUTPut:LOAd:IMPEDance {load}` |  | the scope's built-in generator: the load its amplitude is set for (50 Ω / high impedance) | 2-194 |
-| `AFG:OUTPut:STATE {state}` |  | the scope's built-in generator: output (on / off) | 2-195 |
+| `AFG:AMPLitude {amp}` |  | the scope's built-in generator: amplitude (volts peak-to-peak, into the load set) *(needs AFG)* | 2-188 |
+| `AFG:FREQuency {freq}` |  | the scope's built-in generator: frequency (hertz) *(needs AFG)* | 2-190 |
+| `AFG:FUNCtion {func}` |  | the scope's built-in generator: waveform shape (sine, square, DC, …) *(needs AFG)* | 2-191 |
+| `AFG:OFFSet {v}` |  | the scope's built-in generator: DC offset (volts) *(needs AFG)* | 2-194 |
+| `AFG:OUTPut:LOAd:IMPEDance {load}` |  | the scope's built-in generator: the load its amplitude is set for (50 Ω / high impedance) *(needs AFG)* | 2-194 |
+| `AFG:OUTPut:STATE {state}` |  | the scope's built-in generator: output (on / off) *(needs AFG)* | 2-195 |
 
 ### System
 

@@ -27,6 +27,8 @@ The other models listed above have not been tried. In theory the same commands w
 
 ## Notes
 
+- The generator and voltmeter commands were accepted on the MSO54. An MSO44 without those options refused them on 2026-12-23.
+- Some commands need something not every instrument has: the digital voltmeter (`DVM`), the built-in generator (`AFG`). They are marked in the tables, and the script leaves out the ones yours does not have.
 - The MSO68B and MSO58LP have a newer manual (077-1898), whose page numbers differ.
 
 ## Commands
@@ -73,8 +75,8 @@ Pages are from the 4/5/6 Series MSO Programmer Manual, 077-1305-25. The same lis
 
 | Command | Query | What it does | Page |
 |---|---|---|---|
-|  | `DVM:MEASUrement:FREQuency?` | frequency counter's reading of the trigger signal (hertz) | 2-599 |
-| `DVM:TRIGger:FREQuency:COUNTer {state}` | `DVM:TRIGger:FREQuency:COUNTer?` | trigger frequency counter readout shown on screen (on / off) | 2-603 |
+|  | `DVM:MEASUrement:FREQuency?` | frequency counter's reading of the trigger signal (hertz) *(needs DVM)* | 2-599 |
+| `DVM:TRIGger:FREQuency:COUNTer {state}` | `DVM:TRIGger:FREQuency:COUNTer?` | trigger frequency counter readout shown on screen (on / off) *(needs DVM)* | 2-603 |
 | `TRIGger FORCe` |  | force one trigger now, without waiting for a trigger event | 2-1751 |
 | `TRIGger:A SETLevel` |  | set the trigger level to the middle of the signal (50 %) | 2-1751 |
 | `TRIGger:A:EDGE:SLOpe {slope}` |  | trigger slope (rising / falling) | 2-1880 |
@@ -137,20 +139,20 @@ Pages are from the 4/5/6 Series MSO Programmer Manual, 077-1305-25. The same lis
 
 | Command | Query | What it does | Page |
 |---|---|---|---|
-|  | `DVM:MEASUrement:VALue?` | the digital voltmeter's reading (the large number at the top of its readout) | 2-601 |
-| `DVM:MODe {mode}` | `DVM:MODe?` | digital voltmeter mode (DC, AC RMS, AC+DC RMS, frequency on some scopes, off = removed) | 2-602 |
-| `DVM:SOUrce CH{ch}` | `DVM:SOUrce?` | channel the digital voltmeter reads | 2-602 |
+|  | `DVM:MEASUrement:VALue?` | the digital voltmeter's reading (the large number at the top of its readout) *(needs DVM)* | 2-601 |
+| `DVM:MODe {mode}` | `DVM:MODe?` | digital voltmeter mode (DC, AC RMS, AC+DC RMS, frequency on some scopes, off = removed) *(needs DVM)* | 2-602 |
+| `DVM:SOUrce CH{ch}` | `DVM:SOUrce?` | channel the digital voltmeter reads *(needs DVM)* | 2-602 |
 
 ### Built-in generator
 
 | Command | Query | What it does | Page |
 |---|---|---|---|
-| `AFG:AMPLitude {amp}` | `AFG:AMPLitude?` | the scope's built-in generator: amplitude (volts peak-to-peak, into the load set) | 2-188 |
-| `AFG:FREQuency {freq}` | `AFG:FREQuency?` | the scope's built-in generator: frequency (hertz) | 2-190 |
-| `AFG:FUNCtion {func}` | `AFG:FUNCtion?` | the scope's built-in generator: waveform shape (sine, square, DC, …) | 2-191 |
-| `AFG:OFFSet {v}` | `AFG:OFFSet?` | the scope's built-in generator: DC offset (volts) | 2-194 |
-| `AFG:OUTPut:LOAd:IMPEDance {load}` | `AFG:OUTPut:LOAd:IMPEDance?` | the scope's built-in generator: the load its amplitude is set for (50 Ω / high impedance) | 2-194 |
-| `AFG:OUTPut:STATE {state}` | `AFG:OUTPut:STATE?` | the scope's built-in generator: output (on / off) | 2-195 |
+| `AFG:AMPLitude {amp}` | `AFG:AMPLitude?` | the scope's built-in generator: amplitude (volts peak-to-peak, into the load set) *(needs AFG)* | 2-188 |
+| `AFG:FREQuency {freq}` | `AFG:FREQuency?` | the scope's built-in generator: frequency (hertz) *(needs AFG)* | 2-190 |
+| `AFG:FUNCtion {func}` | `AFG:FUNCtion?` | the scope's built-in generator: waveform shape (sine, square, DC, …) *(needs AFG)* | 2-191 |
+| `AFG:OFFSet {v}` | `AFG:OFFSet?` | the scope's built-in generator: DC offset (volts) *(needs AFG)* | 2-194 |
+| `AFG:OUTPut:LOAd:IMPEDance {load}` | `AFG:OUTPut:LOAd:IMPEDance?` | the scope's built-in generator: the load its amplitude is set for (50 Ω / high impedance) *(needs AFG)* | 2-194 |
+| `AFG:OUTPut:STATE {state}` | `AFG:OUTPut:STATE?` | the scope's built-in generator: output (on / off) *(needs AFG)* | 2-195 |
 
 ### Digital channels
 

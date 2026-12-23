@@ -23,6 +23,10 @@ commands: 119
 
 The other models listed above have not been tried. In theory the same commands work on them, but there can be differences: see [Models that have not been tried](../../../README.md#models-that-have-not-been-tried).
 
+## Notes
+
+- Some commands need something not every instrument has: the digital voltmeter (`DVM`), the spectrum analyzer on MDO models (`SA`), the built-in generator (`AFG`), digital channels (`MSO`). They are marked in the tables, and the script leaves out the ones yours does not have.
+
 ## Commands
 
 Pages are from the MDO4000/B/C, MSO/DPO4000B and MDO3000 Programmer Manual, 077-0510-09. The same list as a spreadsheet: [commands.csv](commands.csv).
@@ -117,63 +121,63 @@ Pages are from the MDO4000/B/C, MSO/DPO4000B and MDO3000 Programmer Manual, 077-
 
 | Command | Query | What it does | Page |
 |---|---|---|---|
-| `DVM:AUTORange {state}` |  | digital voltmeter auto range (on / off) | 2-296 |
-|  | `DVM:MEASUrement:FREQuency?` | the digital voltmeter's frequency reading of its channel (hertz) | 2-297 |
-|  | `DVM:MEASUrement:VALue?` | the digital voltmeter's reading (the large number at the top of its readout) | 2-300 |
-| `DVM:MODe {mode}` | `DVM:MODe?` | digital voltmeter mode (DC, AC RMS, AC+DC RMS, frequency on some scopes, off = removed) | 2-300 |
-| `DVM:SOUrce CH{ch}` | `DVM:SOUrce?` | channel the digital voltmeter reads | 2-301 |
+| `DVM:AUTORange {state}` |  | digital voltmeter auto range (on / off) *(needs DVM)* | 2-296 |
+|  | `DVM:MEASUrement:FREQuency?` | the digital voltmeter's frequency reading of its channel (hertz) *(needs DVM)* | 2-297 |
+|  | `DVM:MEASUrement:VALue?` | the digital voltmeter's reading (the large number at the top of its readout) *(needs DVM)* | 2-300 |
+| `DVM:MODe {mode}` | `DVM:MODe?` | digital voltmeter mode (DC, AC RMS, AC+DC RMS, frequency on some scopes, off = removed) *(needs DVM)* | 2-300 |
+| `DVM:SOUrce CH{ch}` | `DVM:SOUrce?` | channel the digital voltmeter reads *(needs DVM)* | 2-301 |
 
 ### Spectrum analyzer
 
 | Command | Query | What it does | Page |
 |---|---|---|---|
-| `MARKER:MANual {state}` |  | spectrum manual markers a and b shown (on / off) | 2-358 |
-|  | `MARKER:M{m}:AMPLitude:ABSolute?` | amplitude at a spectrum manual marker (in the spectrum's unit, dBm) | 2-359 |
-| `MARKER:M{m}:FREQuency:ABSolute {hz}` | `MARKER:M{m}:FREQuency:ABSolute?` | frequency a spectrum manual marker sits at (hertz, inside start to stop) | 2-360 |
-|  | `MARKER:M{m}:NOISEDensity?` | noise density at a spectrum manual marker, read on the Normal trace (dBm/Hz) | 2-362 |
-| `MARKER:PEAK:EXCURsion {db}` |  | how far a spectrum peak must rise above its surroundings to get an automatic marker (dB) | 2-363 |
-| `MARKER:PEAK:MAXimum {n}` |  | most automatic peak markers the spectrum shows | 2-363 |
-| `MARKER:PEAK:STATE {state}` |  | spectrum automatic peak markers shown (on / off) | 2-364 |
-| `MARKER:PEAK:THReshold {dbm}` |  | lowest amplitude a spectrum peak needs to get an automatic marker (dBm) | 2-365 |
-| `MARKER:REFERence CENTER` |  | move the spectrum's center frequency to the Reference marker's frequency | 2-365 |
-|  | `MARKER:REFERence:AMPlitude?` | amplitude of the spectrum's Reference marker (the highest automatic peak marker, dBm) | 2-366 |
-|  | `MARKER:REFERence:FREQuency?` | frequency of the spectrum's Reference marker (the highest automatic peak marker) | 2-366 |
-| `RF:DETECTionmethod:MODe {mode}` | `RF:DETECTionmethod:MODe?` | spectrum detection method chosen automatically or by command (auto / manual) | 2-546 |
-| `RF:DETECTionmethod:RF_AVErage {method}` | `RF:DETECTionmethod:RF_AVErage?` | how the Average trace reduces each screen point's interval to one value (+peak / −peak / sample / average; set in manual detection only) | 2-546 |
-| `RF:FREQuency {hz}` | `RF:FREQuency?` | spectrum center frequency (hertz) | 2-550 |
-|  | `RF:PRObe:ID:TYPe?` | type of the probe or preamplifier on the RF input | 2-568 |
-| `RF:PRObe:PREAmp:MODe {mode}` | `RF:PRObe:PREAmp:MODe?` | RF input preamplifier mode set (auto = amplify below a −15 dBm reference level / bypass) | 2-569 |
-|  | `RF:PRObe:PREAmp:STATus?` | what the RF input preamplifier is doing now (none attached / on / bypassed) | 2-570 |
-| `RF:RBW {hz}` | `RF:RBW?` | resolution bandwidth (hertz; taken in manual mode only) | 2-572 |
-| `RF:RBW:MODe {mode}` | `RF:RBW:MODe?` | resolution bandwidth set from the span (auto) or by command (manual) | 2-572 |
-| `RF:REFLevel {dbm}` | `RF:REFLevel?` | spectrum reference level (the amplitude at the top of the screen, dBm) | 2-573 |
-|  | `RF:RF_AVErage:COUNt?` | spectrum acquisitions the Average trace holds so far | 2-575 |
-|  | `RF:RF_AVErage:NUMAVg?` | spectrum acquisitions the Average trace averages (2 to 512, powers of 2) | 2-575 |
-| `RF:SPAN {hz}` | `RF:SPAN?` | spectrum span (stop minus start frequency, hertz) | 2-581 |
-| `RF:SPECTRUMTrace RESET` |  | restart the spectrum Average, Max Hold and Min Hold traces | 2-587 |
-| `RF:STARt {hz}` | `RF:STARt?` | spectrum start frequency (left edge of the screen, hertz) | 2-588 |
-| `RF:STOP {hz}` | `RF:STOP?` | spectrum stop frequency (right edge of the screen, hertz) | 2-589 |
-|  | `SEARCH:SPECTral:LIST?` | list of the spectrum's automatic peak markers (frequency and amplitude of each) | 2-753 |
-| `SELect:RF_AVErage {state}` |  | spectrum Average trace shown (on / off; the average of several acquisitions at each point) | 2-759 |
-| `SELect:RF_NORMal {state}` |  | spectrum Normal trace shown (on / off) | 2-761 |
+| `MARKER:MANual {state}` |  | spectrum manual markers a and b shown (on / off) *(needs SA)* | 2-358 |
+|  | `MARKER:M{m}:AMPLitude:ABSolute?` | amplitude at a spectrum manual marker (in the spectrum's unit, dBm) *(needs SA)* | 2-359 |
+| `MARKER:M{m}:FREQuency:ABSolute {hz}` | `MARKER:M{m}:FREQuency:ABSolute?` | frequency a spectrum manual marker sits at (hertz, inside start to stop) *(needs SA)* | 2-360 |
+|  | `MARKER:M{m}:NOISEDensity?` | noise density at a spectrum manual marker, read on the Normal trace (dBm/Hz) *(needs SA)* | 2-362 |
+| `MARKER:PEAK:EXCURsion {db}` |  | how far a spectrum peak must rise above its surroundings to get an automatic marker (dB) *(needs SA)* | 2-363 |
+| `MARKER:PEAK:MAXimum {n}` |  | most automatic peak markers the spectrum shows *(needs SA)* | 2-363 |
+| `MARKER:PEAK:STATE {state}` |  | spectrum automatic peak markers shown (on / off) *(needs SA)* | 2-364 |
+| `MARKER:PEAK:THReshold {dbm}` |  | lowest amplitude a spectrum peak needs to get an automatic marker (dBm) *(needs SA)* | 2-365 |
+| `MARKER:REFERence CENTER` |  | move the spectrum's center frequency to the Reference marker's frequency *(needs SA)* | 2-365 |
+|  | `MARKER:REFERence:AMPlitude?` | amplitude of the spectrum's Reference marker (the highest automatic peak marker, dBm) *(needs SA)* | 2-366 |
+|  | `MARKER:REFERence:FREQuency?` | frequency of the spectrum's Reference marker (the highest automatic peak marker) *(needs SA)* | 2-366 |
+| `RF:DETECTionmethod:MODe {mode}` | `RF:DETECTionmethod:MODe?` | spectrum detection method chosen automatically or by command (auto / manual) *(needs SA)* | 2-546 |
+| `RF:DETECTionmethod:RF_AVErage {method}` | `RF:DETECTionmethod:RF_AVErage?` | how the Average trace reduces each screen point's interval to one value (+peak / −peak / sample / average; set in manual detection only) *(needs SA)* | 2-546 |
+| `RF:FREQuency {hz}` | `RF:FREQuency?` | spectrum center frequency (hertz) *(needs SA)* | 2-550 |
+|  | `RF:PRObe:ID:TYPe?` | type of the probe or preamplifier on the RF input *(needs SA)* | 2-568 |
+| `RF:PRObe:PREAmp:MODe {mode}` | `RF:PRObe:PREAmp:MODe?` | RF input preamplifier mode set (auto = amplify below a −15 dBm reference level / bypass) *(needs SA)* | 2-569 |
+|  | `RF:PRObe:PREAmp:STATus?` | what the RF input preamplifier is doing now (none attached / on / bypassed) *(needs SA)* | 2-570 |
+| `RF:RBW {hz}` | `RF:RBW?` | resolution bandwidth (hertz; taken in manual mode only) *(needs SA)* | 2-572 |
+| `RF:RBW:MODe {mode}` | `RF:RBW:MODe?` | resolution bandwidth set from the span (auto) or by command (manual) *(needs SA)* | 2-572 |
+| `RF:REFLevel {dbm}` | `RF:REFLevel?` | spectrum reference level (the amplitude at the top of the screen, dBm) *(needs SA)* | 2-573 |
+|  | `RF:RF_AVErage:COUNt?` | spectrum acquisitions the Average trace holds so far *(needs SA)* | 2-575 |
+|  | `RF:RF_AVErage:NUMAVg?` | spectrum acquisitions the Average trace averages (2 to 512, powers of 2) *(needs SA)* | 2-575 |
+| `RF:SPAN {hz}` | `RF:SPAN?` | spectrum span (stop minus start frequency, hertz) *(needs SA)* | 2-581 |
+| `RF:SPECTRUMTrace RESET` |  | restart the spectrum Average, Max Hold and Min Hold traces *(needs SA)* | 2-587 |
+| `RF:STARt {hz}` | `RF:STARt?` | spectrum start frequency (left edge of the screen, hertz) *(needs SA)* | 2-588 |
+| `RF:STOP {hz}` | `RF:STOP?` | spectrum stop frequency (right edge of the screen, hertz) *(needs SA)* | 2-589 |
+|  | `SEARCH:SPECTral:LIST?` | list of the spectrum's automatic peak markers (frequency and amplitude of each) *(needs SA)* | 2-753 |
+| `SELect:RF_AVErage {state}` |  | spectrum Average trace shown (on / off; the average of several acquisitions at each point) *(needs SA)* | 2-759 |
+| `SELect:RF_NORMal {state}` |  | spectrum Normal trace shown (on / off) *(needs SA)* | 2-761 |
 
 ### Built-in generator
 
 | Command | Query | What it does | Page |
 |---|---|---|---|
-| `AFG:AMPLitude {amp}` |  | the scope's built-in generator: amplitude (volts peak-to-peak, into the load set) | 2-124 |
-| `AFG:FREQuency {freq}` |  | the scope's built-in generator: frequency (hertz) | 2-130 |
-| `AFG:FUNCtion {func}` |  | the scope's built-in generator: waveform shape (sine, square, DC, …) | 2-131 |
-| `AFG:OFFSet {v}` |  | the scope's built-in generator: DC offset (volts) | 2-138 |
-| `AFG:OUTPut:LOAd:IMPEDance {load}` |  | the scope's built-in generator: the load its amplitude is set for (50 Ω / high impedance) | 2-139 |
-| `AFG:OUTPut:STATE {state}` |  | the scope's built-in generator: output (on / off) | 2-139 |
+| `AFG:AMPLitude {amp}` |  | the scope's built-in generator: amplitude (volts peak-to-peak, into the load set) *(needs AFG)* | 2-124 |
+| `AFG:FREQuency {freq}` |  | the scope's built-in generator: frequency (hertz) *(needs AFG)* | 2-130 |
+| `AFG:FUNCtion {func}` |  | the scope's built-in generator: waveform shape (sine, square, DC, …) *(needs AFG)* | 2-131 |
+| `AFG:OFFSet {v}` |  | the scope's built-in generator: DC offset (volts) *(needs AFG)* | 2-138 |
+| `AFG:OUTPut:LOAd:IMPEDance {load}` |  | the scope's built-in generator: the load its amplitude is set for (50 Ω / high impedance) *(needs AFG)* | 2-139 |
+| `AFG:OUTPut:STATE {state}` |  | the scope's built-in generator: output (on / off) *(needs AFG)* | 2-139 |
 
 ### Digital channels
 
 | Command | Query | What it does | Page |
 |---|---|---|---|
-| `D{d}:THReshold {v}` | `D{d}:THReshold?` | digital channel logic threshold (volts, or a TTL / ECL preset) | 2-303 |
-| `SELect:D{d} {state}` |  | digital channel shown on screen (on / off) | 2-757 |
+| `D{d}:THReshold {v}` | `D{d}:THReshold?` | digital channel logic threshold (volts, or a TTL / ECL preset) *(needs MSO)* | 2-303 |
+| `SELect:D{d} {state}` |  | digital channel shown on screen (on / off) *(needs MSO)* | 2-757 |
 
 ### Aux output
 

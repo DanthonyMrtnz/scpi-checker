@@ -25,6 +25,7 @@ The other models listed above have not been tried. In theory the same commands w
 ## Notes
 
 - The built-in waveform generator commands were refused because that scope does not have the option. Some other rows were not sent.
+- Some commands need something not every instrument has: the digital voltmeter (`DVM`), the built-in generator (`WAVEGEN`). They are marked in the tables, and the script leaves out the ones yours does not have.
 
 ## Commands
 
@@ -183,25 +184,25 @@ Pages are from the InfiniiVision 3000 X-Series Programmer's Guide, 9018-06894. T
 
 | Command | Query | What it does | Page |
 |---|---|---|---|
-| `:DVM:ARANge {state}` |  | digital voltmeter auto range (on / off) | 330 |
-|  | `:DVM:CURRent?` | the digital voltmeter's reading (the large number at the top of its readout) | 331 |
-| `:DVM:ENABle 0` |  | digital voltmeter (on / off) | 332 |
-| `:DVM:ENABle {state}` |  | digital voltmeter (on / off) | 332 |
-|  | `:DVM:FREQuency?` | the digital voltmeter's frequency reading of its channel (hertz) | 333 |
-| `:DVM:MODE {mode}` | `:DVM:MODE?` | digital voltmeter mode (DC, AC RMS, AC+DC RMS, frequency on some scopes, off = removed) | 334 |
-| `:DVM:SOURce CHANnel{ch}` | `:DVM:SOURce?` | channel the digital voltmeter reads | 335 |
+| `:DVM:ARANge {state}` |  | digital voltmeter auto range (on / off) *(needs DVM)* | 330 |
+|  | `:DVM:CURRent?` | the digital voltmeter's reading (the large number at the top of its readout) *(needs DVM)* | 331 |
+| `:DVM:ENABle 0` |  | digital voltmeter (on / off) *(needs DVM)* | 332 |
+| `:DVM:ENABle {state}` |  | digital voltmeter (on / off) *(needs DVM)* | 332 |
+|  | `:DVM:FREQuency?` | the digital voltmeter's frequency reading of its channel (hertz) *(needs DVM)* | 333 |
+| `:DVM:MODE {mode}` | `:DVM:MODE?` | digital voltmeter mode (DC, AC RMS, AC+DC RMS, frequency on some scopes, off = removed) *(needs DVM)* | 334 |
+| `:DVM:SOURce CHANnel{ch}` | `:DVM:SOURce?` | channel the digital voltmeter reads *(needs DVM)* | 335 |
 
 ### Built-in generator
 
 | Command | Query | What it does | Page |
 |---|---|---|---|
-| `:WGEN:FREQuency {freq}` |  | the scope's built-in generator: frequency (hertz) | 1042 |
-| `:WGEN:FUNCtion {func}` |  | the scope's built-in generator: waveform shape (sine, square, DC, …) | 1043 |
-| `:WGEN:OUTPut {state}` |  | the scope's built-in generator: output (on / off) | 1062 |
-| `:WGEN:OUTPut:LOAD {load}` |  | the scope's built-in generator: the load its amplitude is set for (50 Ω / high impedance) | 1063 |
-| `:WGEN:VOLTage {amp}` |  | the scope's built-in generator: amplitude (volts peak-to-peak, into the load set) | 1066 |
-| `:WGEN:VOLTage:OFFSet {v}` |  | the scope's built-in generator: DC offset (volts) | 1069 |
-|  | `:WGEN?` | every setting of the built-in waveform generator | 1032 |
+| `:WGEN:FREQuency {freq}` |  | the scope's built-in generator: frequency (hertz) *(needs WAVEGEN)* | 1042 |
+| `:WGEN:FUNCtion {func}` |  | the scope's built-in generator: waveform shape (sine, square, DC, …) *(needs WAVEGEN)* | 1043 |
+| `:WGEN:OUTPut {state}` |  | the scope's built-in generator: output (on / off) *(needs WAVEGEN)* | 1062 |
+| `:WGEN:OUTPut:LOAD {load}` |  | the scope's built-in generator: the load its amplitude is set for (50 Ω / high impedance) *(needs WAVEGEN)* | 1063 |
+| `:WGEN:VOLTage {amp}` |  | the scope's built-in generator: amplitude (volts peak-to-peak, into the load set) *(needs WAVEGEN)* | 1066 |
+| `:WGEN:VOLTage:OFFSet {v}` |  | the scope's built-in generator: DC offset (volts) *(needs WAVEGEN)* | 1069 |
+|  | `:WGEN?` | every setting of the built-in waveform generator *(needs WAVEGEN)* | 1032 |
 
 ### External trigger input
 
