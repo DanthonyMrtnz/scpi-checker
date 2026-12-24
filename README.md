@@ -47,7 +47,7 @@ Firmware updates change what an instrument accepts. Some differences found so fa
 You need [Python](https://www.python.org/downloads/) 3.10 or newer.
 
 ```
-pip install scpi-commands
+pip install https://github.com/DanthonyMrtnz/scpi-commands/archive/refs/heads/main.zip
 ```
 
 To run it without installing, click **Code**, then **Download ZIP**, unzip it, and type `python scpi_check.py` in that folder wherever this page says `scpi-commands`. Looking up commands needs nothing else; checking an instrument also needs `pip install pyvisa`.
