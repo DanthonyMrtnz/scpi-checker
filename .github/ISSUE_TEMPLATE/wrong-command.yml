@@ -1,0 +1,38 @@
+name: Wrong command
+description: A command, description or page number in the tables is wrong
+title: "Wrong command: "
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Maker and model
+      placeholder: Siglent SDS1104X-E
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware
+      description: Write "from the manual" if you did not try it on an instrument.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command as the table gives it
+      placeholder: ":CHANnel{ch}:SCALe {v}"
+    validations:
+      required: true
+  - type: textarea
+    id: sent
+    attributes:
+      label: What you sent, and what the instrument answered
+      description: Include the error text if there was one. Leave out serial numbers and network addresses.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should be
+      description: If you know. A manual title and page number helps.

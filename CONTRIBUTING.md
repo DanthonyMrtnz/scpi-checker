@@ -2,13 +2,19 @@
 
 ## Report a mistake
 
-Open an issue with:
+Fill in the [wrong command](../../issues/new?template=wrong-command.yml) form. It asks for:
 
 - the model and firmware
 - the command you sent
 - what the instrument answered
 
 Leave out serial numbers and network addresses.
+
+## Say you tried a model
+
+This helps most, and needs no code. Run `scpi-commands check --out results.csv` on your
+instrument, then fill in the [tested model](../../issues/new?template=tested-model.yml) form.
+Reports where everything passed count too.
 
 ## Add an instrument
 
@@ -40,4 +46,5 @@ instruments/<maker>/<series>/
   commands.csv   the same list, read by the script
 _templates/      copy this to add an instrument
 scpi_check.py    the script
+pyproject.toml   how it is packaged for pip
 ```

@@ -1,0 +1,66 @@
+name: I tested this model
+description: Say how the commands did on your instrument, even if everything passed
+title: "Tested: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Leave out serial numbers and network addresses.
+  - type: input
+    id: model
+    attributes:
+      label: Maker and model
+      placeholder: Rigol MSO5074
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware
+      description: The check shows it at the top.
+      placeholder: 00.01.03.03.00
+    validations:
+      required: true
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection
+      options:
+        - USB
+        - LAN
+        - GPIB
+        - Serial
+    validations:
+      required: true
+  - type: input
+    id: options
+    attributes:
+      label: Installed options
+      description: Leave blank if there are none or you are not sure.
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: How did it go?
+      options:
+        - Everything that was sent came back OK
+        - Some were REFUSED, NO ANSWER or CHANGED
+        - The check did not finish
+        - I tried commands by hand
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: |
+        Drag in the file from `scpi-commands check --out results.csv`, or paste the lines that were not OK.
+        Look the file over first. The script hides serial numbers, but check for anything else you want to keep private.
+    validations:
+      required: true
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send it
+      options:
+        - label: I removed serial numbers and network addresses
+          required: true

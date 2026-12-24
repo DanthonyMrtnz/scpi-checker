@@ -6,13 +6,15 @@
     python scpi_check.py check --step                 one command at a time, Enter to send
     python scpi_check.py check --writes               also send each setting's own value back
 
+Installed with pip, type scpi-commands in place of python scpi_check.py.
+
 `check` works out the instrument from its *IDN? reply. With more than one
 connected, name the model (check MSO44) or give its address with --resource.
 
 `check` changes no setting on purpose. With --writes it reads a setting and
 sends the same value back, which shows whether the write is accepted. Rows
 marked "no" under "auto check" (resets, self calibrations, self tests, starting
-an an acquisition and so on) are never sent.
+an acquisition and so on) are never sent.
 
 Commands for an option the instrument does not have are left out too. Serial
 numbers are hidden in what it prints and saves.
@@ -30,6 +32,8 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# What to type to run this, for the advice it prints: the pip command, or the script itself.
+PROGRAM = "python scpi_check.py" if Path(sys.argv[0]).suffix == ".py" else "scpi-commands"
 FILL = {"{ch}": "1", "{m}": "1", "{d}": "0"}      # channel 1, measurement 1, digital line 0
 QUICK, FULL = 1000, 5000                          # ms to wait for a reply
 SCAN = 2000                                       # the same, while looking for the instrument: GPIB can stretch it several times
@@ -157,7 +161,7 @@ def find(name: str) -> dict:
         names = [plain(m) for m in inst["models"]] + [plain(inst["folder"].name)]
         if plain(name) in names:
             return inst
-    sys.exit(f"No commands for {name!r}. 'python scpi_check.py list' shows what is covered.")
+    sys.exit(f"No commands for {name!r}. '{PROGRAM} list' shows what is covered.")
 
 
 def identify(idn: str) -> dict | None:
@@ -351,7 +355,7 @@ def connect(name: str | None, resource: str | None):
         stop("More than one found. Pass the address of the one to check with --resource:", [f[3] for f in found])
     stop((f"No {name} found." if name else "No instrument from the list found.") + (" These answered:" if others else ""), others,
          "" if resource else "If yours is connected but not found, pass its address with --resource. LAN instruments often need this.",
-         "'python scpi_check.py list' shows what is covered.")
+         f"'{PROGRAM} list' shows what is covered.")
 
 
 def stop(why: str, answered: list[tuple[str, str]], *advice: str) -> None:

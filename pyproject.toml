@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling>=1.27", "hatch-fancy-pypi-readme"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scpi-commands"
+version = "0.1.0"
+description = "SCPI commands for Tektronix, Keysight, Rigol, Siglent and Agilent instruments, tested on real hardware, with a checker for your own"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Danthony Martinez" }]
+keywords = ["scpi", "visa", "pyvisa", "oscilloscope", "test-and-measurement", "instrument-control", "test-automation", "tektronix", "keysight", "rigol", "siglent"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+    "Topic :: System :: Hardware",
+]
+dependencies = ["pyvisa>=1.13"]
+dynamic = ["readme"]
+
+[project.urls]
+Homepage = "https://github.com/DanthonyMrtnz/scpi-commands"
+Issues = "https://github.com/DanthonyMrtnz/scpi-commands/issues"
+
+[project.scripts]
+scpi-commands = "scpi_commands.scpi_check:main"
+
+# The script and the tables stay where they are in the repository. In the wheel
+# they go side by side in one scpi_commands folder, where the script finds them.
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.wheel.force-include]
+"scpi_check.py" = "scpi_commands/scpi_check.py"
+"instruments" = "scpi_commands/instruments"
+
+# PyPI cannot follow links to files in the repository, so they get the full address there.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '\]\((?!https?://|#)([^)]+)\)'
+replacement = '](https://github.com/DanthonyMrtnz/scpi-commands/blob/main/\1)'
